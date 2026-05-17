@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VARCed — CAT VARC Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --bg2: #141417;
+    --bg3: #1c1c21;
+    --bg4: #242429;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #f0ede8;
+    --muted: #8a8794;
+    --accent: #e8c97a;
+    --accent2: #c4a855;
+    --blue: #7eb8f7;
+    --green: #7dd3a8;
+    --red: #f07070;
+    --purple: #b39ddb;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.7; min-height: 100vh; }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(13,13,15,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  .logo { font-family: var(--serif); font-size: 22px; color: var(--accent); letter-spacing: -0.5px; }
+  .logo span { font-style: italic; color: var(--text); }
+  .nav-tabs { display: flex; gap: 2px; }
+  .nav-tab { background: none; border: none; color: var(--muted); font-family: var(--sans); font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 6px; cursor: pointer; transition: all 0.2s; letter-spacing: 0.3px; }
+  .nav-tab:hover { color: var(--text); background: var(--bg3); }
+  .nav-tab.active { color: var(--accent); background: rgba(232,201,122,0.1); }
+  .streak { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--accent); font-weight: 500; }
+
+  /* PAGES */
+  .page { display: none; max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+  .page.active { display: block; }
+
+  /* HERO STRIP */
+  .hero { background: linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 100%); border: 1px solid var(--border); border-radius: 16px; padding: 2rem 2.5rem; margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .hero-text h1 { font-family: var(--serif); font-size: 28px; line-height: 1.2; margin-bottom: 0.5rem; }
+  .hero-text h1 em { color: var(--accent); font-style: italic; }
+  .hero-text p { color: var(--muted); font-size: 14px; max-width: 460px; }
+  .hero-stats { display: flex; gap: 1.5rem; flex-shrink: 0; }
+  .hstat { text-align: center; }
+  .hstat-num { font-family: var(--serif); font-size: 30px; color: var(--accent); line-height: 1; }
+  .hstat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase; margin-top: 2px; }
+
+  /* SECTION HEADER */
+  .sec-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1.2rem; }
+  .sec-title { font-family: var(--serif); font-size: 19px; color: var(--text); }
+  .sec-action { background: none; border: 1px solid var(--border2); color: var(--muted); font-family: var(--sans); font-size: 12px; padding: 5px 12px; border-radius: 20px; cursor: pointer; transition: all 0.2s; }
+  .sec-action:hover { color: var(--accent); border-color: var(--accent); background: rgba(232,201,122,0.06); }
+
+  /* ARTICLE CARDS */
+  .articles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2.5rem; }
+  .article-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden; }
+  .article-card:hover { border-color: var(--border2); background: var(--bg3); transform: translateY(-1px); }
+  .article-card.featured { grid-column: span 2; display: flex; gap: 1.5rem; }
+  .article-tag { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; margin-bottom: 0.7rem; }
+  .tag-rc { background: rgba(126,184,247,0.15); color: var(--blue); }
+  .tag-pj { background: rgba(125,211,168,0.15); color: var(--green); }
+  .tag-ps { background: rgba(232,201,122,0.15); color: var(--accent); }
+  .tag-odd { background: rgba(179,157,219,0.15); color: var(--purple); }
+  .tag-news { background: rgba(240,112,112,0.15); color: var(--red); }
+  .tag-tone { background: rgba(240,160,80,0.15); color: #f0a050; }
+  .article-title { font-family: var(--serif); font-size: 16px; line-height: 1.35; margin-bottom: 0.5rem; color: var(--text); }
+  .article-card.featured .article-title { font-size: 20px; }
+  .article-meta { font-size: 12px; color: var(--muted); display: flex; gap: 12px; align-items: center; }
+  .article-excerpt { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 0.5rem 0 0.8rem; }
+  .read-btn { font-size: 12px; color: var(--accent); font-weight: 500; display: inline-flex; align-items: center; gap: 4px; transition: gap 0.2s; }
+  .article-card:hover .read-btn { gap: 7px; }
+
+  /* Q-TYPE GUIDE CARDS */
+  .qtype-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2.5rem; }
+  .qtype-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; cursor: pointer; transition: all 0.2s; }
+  .qtype-card:hover { border-color: var(--border2); background: var(--bg3); }
+  .qtype-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 17px; margin-bottom: 0.8rem; }
+  .qtype-name { font-weight: 600; font-size: 14px; margin-bottom: 0.3rem; }
+  .qtype-signals { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .qtype-keywords { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 0.7rem; }
+  .kw { background: var(--bg3); border: 1px solid var(--border); font-size: 11px; font-family: var(--mono); padding: 2px 8px; border-radius: 4px; color: var(--muted); }
+
+  /* PASSAGE READER */
+  .passage-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; margin-bottom: 1.5rem; }
+  .passage-meta { display: flex; gap: 10px; align-items: center; margin-bottom: 1.2rem; flex-wrap: wrap; }
+  .passage-text { font-family: var(--serif); font-size: 15.5px; line-height: 1.85; color: #ddd8d0; font-weight: 400; }
+  .passage-text p { margin-bottom: 1em; }
+
+  /* QUESTIONS */
+  .question-block { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+  .q-num { font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+  .q-text { font-size: 14.5px; line-height: 1.6; margin-bottom: 1rem; color: var(--text); }
+  .q-type-badge { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; padding: 2px 8px; border-radius: 10px; margin-left: 8px; vertical-align: middle; }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: all 0.2s; font-size: 13.5px; line-height: 1.5; }
+  .option:hover:not(.revealed) { background: var(--bg3); border-color: var(--border2); }
+  .option.selected { border-color: var(--accent); background: rgba(232,201,122,0.06); }
+  .option.correct { border-color: var(--green); background: rgba(125,211,168,0.08); color: var(--green); }
+  .option.wrong { border-color: var(--red); background: rgba(240,112,112,0.08); color: var(--red); }
+  .opt-letter { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--border2); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex-shrink: 0; margin-top: 1px; transition: all 0.2s; }
+  .option.correct .opt-letter { border-color: var(--green); background: rgba(125,211,168,0.15); color: var(--green); }
+  .option.wrong .opt-letter { border-color: var(--red); background: rgba(240,112,112,0.15); color: var(--red); }
+  .submit-row { display: flex; gap: 10px; margin-top: 1rem; align-items: center; }
+  .btn-primary { background: var(--accent); color: #1a1508; font-family: var(--sans); font-size: 13px; font-weight: 600; padding: 8px 20px; border: none; border-radius: 8px; cursor: pointer; transition: all 0.15s; }
+  .btn-primary:hover { background: var(--accent2); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-outline { background: none; color: var(--muted); font-family: var(--sans); font-size: 13px; font-weight: 500; padding: 8px 18px; border: 1px solid var(--border2); border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+  .btn-outline:hover { color: var(--text); border-color: var(--border2); background: var(--bg3); }
+  .explanation { background: var(--bg3); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin-top: 1rem; font-size: 13px; line-height: 1.65; color: #c8c4bc; display: none; }
+  .explanation.show { display: block; }
+  .exp-label { font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+
+  /* SCORE DISPLAY */
+  .score-bar { background: var(--bg3); border-radius: 8px; height: 8px; overflow: hidden; margin: 8px 0; }
+  .score-fill { height: 100%; border-radius: 8px; background: var(--accent); transition: width 0.8s ease; }
+
+  /* NEWS FEED */
+  .news-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 2rem; }
+  .news-item { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.3rem; display: flex; gap: 1.2rem; align-items: flex-start; cursor: pointer; transition: all 0.2s; }
+  .news-item:hover { background: var(--bg3); border-color: var(--border2); }
+  .news-num { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 2px; min-width: 22px; }
+  .news-content { flex: 1; }
+  .news-headline { font-size: 14px; font-weight: 500; line-height: 1.45; margin-bottom: 4px; color: var(--text); }
+  .news-sub { font-size: 12px; color: var(--muted); }
+  .news-source { font-size: 11px; color: var(--accent); font-weight: 500; }
+
+  /* MOCK TEST */
+  .mock-header { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; margin-bottom: 1.5rem; display: flex; gap: 2rem; align-items: center; }
+  .timer { font-family: var(--mono); font-size: 28px; color: var(--accent); font-weight: 500; }
+  .mock-progress { flex: 1; }
+  .mock-prog-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .prog-dots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .prog-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--bg3); border: 1px solid var(--border2); transition: all 0.2s; }
+  .prog-dot.done { background: var(--green); border-color: var(--green); }
+  .prog-dot.active { background: var(--accent); border-color: var(--accent); }
+  .prog-dot.skipped { background: var(--red); border-color: var(--red); }
+
+  /* LOADING */
+  .loading { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4rem 2rem; gap: 1.2rem; }
+  .spinner { width: 32px; height: 32px; border: 2.5px solid var(--border2); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-msg { font-size: 13px; color: var(--muted); }
+  .loading-msgs { text-align: center; }
+  .loading-msgs p { color: var(--muted); font-size: 13px; }
+
+  /* CONTENT DISPLAY */
+  .content-panel { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .content-panel-header { padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .content-panel-body { padding: 1.5rem; }
+  .close-btn { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 18px; padding: 4px; border-radius: 6px; transition: all 0.2s; }
+  .close-btn:hover { color: var(--text); background: var(--bg3); }
+
+  /* PILL TABS */
+  .pill-tabs { display: flex; gap: 6px; background: var(--bg3); border-radius: 10px; padding: 4px; margin-bottom: 1.5rem; }
+  .pill-tab { flex: 1; background: none; border: none; color: var(--muted); font-family: var(--sans); font-size: 12px; font-weight: 500; padding: 6px 12px; border-radius: 7px; cursor: pointer; transition: all 0.2s; text-align: center; }
+  .pill-tab.active { background: var(--bg); color: var(--accent); }
+
+  /* STREAK TRACKER */
+  .streak-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 0.5rem; }
+  .streak-day { aspect-ratio: 1; border-radius: 4px; background: var(--bg3); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--muted); cursor: default; }
+  .streak-day.done { background: rgba(232,201,122,0.25); border-color: var(--accent); color: var(--accent); }
+  .streak-day.today { border-color: var(--accent); }
+
+  /* NOTIFICATION */
+  .notif { position: fixed; bottom: 24px; right: 24px; background: var(--bg3); border: 1px solid var(--border2); border-radius: 10px; padding: 12px 18px; font-size: 13px; max-width: 300px; z-index: 999; transform: translateY(100px); opacity: 0; transition: all 0.3s; box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+  .notif.show { transform: translateY(0); opacity: 1; }
+  .notif-icon { display: inline-block; margin-right: 6px; }
+
+  /* GENERATE BTN */
+  .gen-btn { display: flex; align-items: center; gap: 8px; background: rgba(232,201,122,0.1); border: 1px solid rgba(232,201,122,0.3); color: var(--accent); font-family: var(--sans); font-size: 13px; font-weight: 500; padding: 8px 18px; border-radius: 8px; cursor: pointer; transition: all 0.2s; margin-bottom: 1.5rem; }
+  .gen-btn:hover { background: rgba(232,201,122,0.18); }
+  .gen-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* ACCURACY CARD */
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 2rem; }
+  .stat-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; text-align: center; }
+  .stat-val { font-family: var(--serif); font-size: 26px; color: var(--accent); line-height: 1; margin-bottom: 4px; }
+  .stat-lbl { font-size: 11px; color: var(--muted); letter-spacing: 0.3px; }
+
+  .divider { height: 1px; background: var(--border); margin: 2rem 0; }
+
+  @media (max-width: 600px) {
+    .articles-grid, .qtype-grid { grid-template-columns: 1fr; }
+    .article-card.featured { grid-column: span 1; flex-direction: column; }
+    .hero { flex-direction: column; }
+    .hero-stats { width: 100%; justify-content: space-around; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    nav { padding: 0 1rem; }
+    .nav-tabs { gap: 0; }
+    .nav-tab { padding: 6px 8px; font-size: 11px; }
+    .logo { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">VARC<span>ed</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home')">Home</button>
+    <button class="nav-tab" onclick="showPage('practice')">Practice</button>
+    <button class="nav-tab" onclick="showPage('mock')">Mock Test</button>
+    <button class="nav-tab" onclick="showPage('guide')">Q-Types</button>
+    <button class="nav-tab" onclick="showPage('news')">News</button>
+  </div>
+  <div class="streak" id="streakDisplay">🔥 1 day streak</div>
+</nav>
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Master <em>VARC</em> for CAT</h1>
+      <p>Daily AI-generated passages, question-type identification, practice sets and CAT-relevant news — all in one place.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-num" id="totalDone">0</div><div class="hstat-label">Qs Done</div></div>
+      <div class="hstat"><div class="hstat-num" id="accuracy">—</div><div class="hstat-label">Accuracy</div></div>
+      <div class="hstat"><div class="hstat-num" id="streakCount">1</div><div class="hstat-label">Streak</div></div>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-val" id="rcDone">0</div><div class="stat-lbl">RC Questions</div></div>
+    <div class="stat-card"><div class="stat-val" id="pjDone">0</div><div class="stat-lbl">Para Jumbles</div></div>
+    <div class="stat-card"><div class="stat-val" id="psDone">0</div><div class="stat-lbl">Para Summaries</div></div>
+    <div class="stat-card"><div class="stat-val" id="oddDone">0</div><div class="stat-lbl">Odd-One-Out</div></div>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-title">Today's Reading</div>
+    <button class="sec-action" onclick="showPage('practice')">Practice →</button>
+  </div>
+  <div class="articles-grid" id="homeArticles">
+    <div class="loading" style="grid-column:span 2"><div class="spinner"></div><div class="loading-msg">Generating today's articles…</div></div>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-title">Question-Type Identifier</div>
+    <button class="sec-action" onclick="showPage('guide')">Full Guide →</button>
+  </div>
+  <div class="qtype-grid">
+    <div class="qtype-card" onclick="showPage('guide'); highlightType('main-idea')">
+      <div class="qtype-icon" style="background:rgba(126,184,247,0.15)">🎯</div>
+      <div class="qtype-name" style="color:var(--blue)">Main Idea / Purpose</div>
+      <div class="qtype-signals">Answer must span the entire passage</div>
+      <div class="qtype-keywords"><span class="kw">primarily</span><span class="kw">mainly</span><span class="kw">central</span><span class="kw">passage as a whole</span></div>
+    </div>
+    <div class="qtype-card" onclick="showPage('guide'); highlightType('inference')">
+      <div class="qtype-icon" style="background:rgba(125,211,168,0.15)">🔍</div>
+      <div class="qtype-name" style="color:var(--green)">Inference</div>
+      <div class="qtype-signals">Supported by text; avoid extreme options</div>
+      <div class="qtype-keywords"><span class="kw">infer</span><span class="kw">suggest</span><span class="kw">implies</span><span class="kw">most likely</span></div>
+    </div>
+    <div class="qtype-card" onclick="showPage('guide'); highlightType('tone')">
+      <div class="qtype-icon" style="background:rgba(240,160,80,0.15)">🎭</div>
+      <div class="qtype-name" style="color:#f0a050">Tone / Attitude</div>
+      <div class="qtype-signals">Eliminate extremes; find middle ground</div>
+      <div class="qtype-keywords"><span class="kw">tone</span><span class="kw">attitude</span><span class="kw">author regards</span><span class="kw">views</span></div>
+    </div>
+    <div class="qtype-card" onclick="showPage('guide'); highlightType('vocab')">
+      <div class="qtype-icon" style="background:rgba(179,157,219,0.15)">📖</div>
+      <div class="qtype-name" style="color:var(--purple)">Vocabulary in Context</div>
+      <div class="qtype-signals">Substitute each option back into sentence</div>
+      <div class="qtype-keywords"><span class="kw">most nearly means</span><span class="kw">closest in meaning</span><span class="kw">used to mean</span></div>
+    </div>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-title">Today's CAT News</div>
+    <button class="sec-action" onclick="showPage('news')">All News →</button>
+  </div>
+  <div id="homeNews"><div class="loading"><div class="spinner"></div><div class="loading-msg">Loading headlines…</div></div></div>
+</div>
+
+<!-- ═══════════════ PRACTICE ═══════════════ -->
+<div class="page" id="page-practice">
+  <div class="sec-header">
+    <div class="sec-title">Practice Sets</div>
+  </div>
+  <div class="pill-tabs">
+    <button class="pill-tab active" onclick="setPracticeTab('rc',this)">Reading Comprehension</button>
+    <button class="pill-tab" onclick="setPracticeTab('pj',this)">Para Jumbles</button>
+    <button class="pill-tab" onclick="setPracticeTab('ps',this)">Para Summary</button>
+    <button class="pill-tab" onclick="setPracticeTab('odd',this)">Odd-One-Out</button>
+  </div>
+
+  <button class="gen-btn" id="genBtn" onclick="generatePractice()">
+    <span>✨</span> <span id="genBtnText">Generate New Practice Set</span>
+  </button>
+
+  <div id="practiceContent">
+    <div class="loading">
+      <div class="spinner"></div>
+      <div class="loading-msgs">
+        <p>Crafting your practice set…</p>
+        <p style="margin-top:6px;font-size:11px;color:var(--muted)">AI is writing a fresh passage just for you</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ MOCK TEST ═══════════════ -->
+<div class="page" id="page-mock">
+  <div class="sec-header">
+    <div class="sec-title">Full Mock Test</div>
+  </div>
+  <div id="mockStart">
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:2rem;margin-bottom:1.5rem;">
+      <h2 style="font-family:var(--serif);font-size:22px;margin-bottom:0.8rem;">CAT VARC Simulation</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:1.5rem;">AI generates a fresh 24-question set: 16 RC + 8 VA. 40 minute timer. Negative marking for VA.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem;">
+        <div style="background:var(--bg3);border-radius:8px;padding:1rem;text-align:center;"><div style="font-size:20px;font-family:var(--serif);color:var(--accent)">24</div><div style="font-size:11px;color:var(--muted)">Questions</div></div>
+        <div style="background:var(--bg3);border-radius:8px;padding:1rem;text-align:center;"><div style="font-size:20px;font-family:var(--serif);color:var(--blue)">40 min</div><div style="font-size:11px;color:var(--muted)">Duration</div></div>
+        <div style="background:var(--bg3);border-radius:8px;padding:1rem;text-align:center;"><div style="font-size:20px;font-family:var(--serif);color:var(--red)">−1</div><div style="font-size:11px;color:var(--muted)">VA Wrong</div></div>
+      </div>
+      <button class="btn-primary" onclick="startMock()" style="font-size:14px;padding:10px 28px;">Start Mock Test</button>
+    </div>
+  </div>
+  <div id="mockActive" style="display:none">
+    <div class="mock-header">
+      <div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">TIME REMAINING</div>
+        <div class="timer" id="mockTimer">40:00</div>
+      </div>
+      <div class="mock-progress">
+        <div class="mock-prog-label" id="mockProgLabel">Question 1 of 24</div>
+        <div class="prog-dots" id="progDots"></div>
+      </div>
+      <button class="btn-outline" onclick="submitMock()" style="font-size:12px;">Submit</button>
+    </div>
+    <div id="mockContent"></div>
+  </div>
+  <div id="mockResult" style="display:none"></div>
+</div>
+
+<!-- ═══════════════ GUIDE ═══════════════ -->
+<div class="page" id="page-guide">
+  <div class="sec-header"><div class="sec-title">Question-Type Identification Guide</div></div>
+
+  <div id="qt-main-idea" class="content-panel" style="margin-bottom:1.2rem;">
+    <div class="content-panel-header">
+      <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:20px">🎯</span><span style="font-weight:600;color:var(--blue)">Main Idea / Primary Purpose</span></div>
+    </div>
+    <div class="content-panel-body">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:1rem;"><strong style="color:var(--text)">How to identify:</strong> Look for words like <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:12px">primarily</code>, <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:12px">mainly</code>, <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:12px">central argument</code>, <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:12px">passage as a whole</code>, <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:12px">chiefly concerned with</code>.</p>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:0.8rem;"><strong style="color:var(--text)">Strategy:</strong> Your answer must be true for the <em>entire</em> passage. Wrong options are usually too narrow (one paragraph), too broad, or a supporting point dressed as a main point. Ask yourself: how would I describe this passage in one sentence?</p>
+      <div style="background:var(--bg3);border-radius:8px;padding:1rem;font-size:12.5px;color:var(--muted);">
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;color:var(--red);margin-bottom:0.5rem;">❌ Traps</div>
+        Too narrow: "Describes history of X" (only one para) · Too broad: "All institutions are flawed" · Supporting point mistaken for main argument
+      </div>
+    </div>
+  </div>
+
+  <div id="qt-inference" class="content-panel" style="margin-bottom:1.2rem;">
+    <div class="content-panel-header">
+      <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:20px">🔍</span><span style="font-weight:600;color:var(--green)">Inference</span></div>
+    </div>
+    <div class="content-panel-body">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:1rem;"><strong style="color:var(--text)">How to identify:</strong> <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:12px">infer</code>, <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:12px">suggest</code>, <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:12px">implies</code>, <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:12px">most likely</code>, <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:12px">conclude from the passage</code>.</p>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:0.8rem;"><strong style="color:var(--text)">Strategy:</strong> Stay very close to the text. For each option ask: "Where in the passage does this come from?" If you can't point to a line, eliminate. Avoid "too strong" options — always/never/all/completely.</p>
+      <div style="background:rgba(240,112,112,0.06);border:1px solid rgba(240,112,112,0.2);border-radius:8px;padding:1rem;font-size:12.5px;color:var(--muted);">
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;color:var(--red);margin-bottom:0.5rem;">❌ Classic "Too Strong" Trap</div>
+        Passage says: "X can sometimes cause Y" → Wrong option says: "X always leads to Y"
+      </div>
+    </div>
+  </div>
+
+  <div id="qt-tone" class="content-panel" style="margin-bottom:1.2rem;">
+    <div class="content-panel-header">
+      <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:20px">🎭</span><span style="font-weight:600;color:#f0a050">Tone / Attitude</span></div>
+    </div>
+    <div class="content-panel-body">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:1rem;"><strong style="color:var(--text)">How to identify:</strong> <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:12px">tone</code>, <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:12px">attitude</code>, <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:12px">author regards</code>, <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:12px">how does the author view</code>.</p>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:1rem;"><strong style="color:var(--text)">Strategy:</strong> Step 1 — is the author positive, negative, or mixed? Step 2 — pick the option that matches with right intensity. Eliminate extreme emotions (outraged, ecstatic) and also "indifferent" if author is clearly arguing.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;">
+        <div style="background:rgba(125,211,168,0.08);border:1px solid rgba(125,211,168,0.2);border-radius:8px;padding:0.8rem;"><div style="color:var(--green);font-weight:600;font-size:11px;text-transform:uppercase;margin-bottom:6px;">Positive</div>appreciative · admiring · enthusiastic · optimistic · celebratory</div>
+        <div style="background:rgba(240,112,112,0.08);border:1px solid rgba(240,112,112,0.2);border-radius:8px;padding:0.8rem;"><div style="color:var(--red);font-weight:600;font-size:11px;text-transform:uppercase;margin-bottom:6px;">Negative</div>critical · sceptical · dismissive · cynical · pessimistic</div>
+        <div style="background:rgba(126,184,247,0.08);border:1px solid rgba(126,184,247,0.2);border-radius:8px;padding:0.8rem;"><div style="color:var(--blue);font-weight:600;font-size:11px;text-transform:uppercase;margin-bottom:6px;">Mixed/Neutral</div>analytical · ambivalent · detached · cautious · objective</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="qt-vocab" class="content-panel" style="margin-bottom:1.2rem;">
+    <div class="content-panel-header">
+      <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:20px">📖</span><span style="font-weight:600;color:var(--purple)">Vocabulary in Context</span></div>
+    </div>
+    <div class="content-panel-body">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:1rem;"><strong style="color:var(--text)">How to identify:</strong> A specific word from the passage is quoted, e.g. <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:12px">most nearly means</code>, <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:12px">closest in meaning to</code>, <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:12px">author uses X to mean</code>.</p>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:1rem;"><strong style="color:var(--text)">Strategy:</strong> Never use the dictionary definition alone. Read 1–2 lines around the word. Substitute each option back into the sentence. The wrong options are usually the most common/obvious meaning.</p>
+      <div style="background:var(--bg3);border-radius:8px;padding:1rem;font-size:12.5px;color:var(--muted);">
+        <strong style="color:var(--text)">Example:</strong> Word "arrested" in a passage about a social movement. Wrong: "detained by police" · Right: "halted or stopped"
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sec-header"><div class="sec-title">VA Question Types</div></div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:2rem;">
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.3rem;">
+      <div style="font-size:18px;margin-bottom:0.6rem;">🔀</div>
+      <div style="font-weight:600;font-size:14px;color:var(--accent);margin-bottom:0.5rem;">Para Jumbles</div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.6;">Find opener (no connector, no pronoun reference). Build mandatory pairs. Work inward from both ends.</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.3rem;">
+      <div style="font-size:18px;margin-bottom:0.6rem;">📝</div>
+      <div style="font-weight:600;font-size:14px;color:var(--accent);margin-bottom:0.5rem;">Para Summary</div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.6;">Pick the option that paraphrases the main point. Eliminate: too narrow (one detail), too broad, or new ideas not in passage.</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.3rem;">
+      <div style="font-size:18px;margin-bottom:0.6rem;">❓</div>
+      <div style="font-weight:600;font-size:14px;color:var(--accent);margin-bottom:0.5rem;">Odd-One-Out</div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.6;">Find the sentence that breaks topic flow, uses unconnected pronoun, or shifts perspective. Often sounds related but belongs to a different sub-topic.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ NEWS ═══════════════ -->
+<div class="page" id="page-news">
+  <div class="sec-header"><div class="sec-title">CAT VARC Daily News</div></div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:1.5rem;">Stay current with topics that frequently appear in CAT passages — economics, science, arts, policy & culture.</p>
+  <button class="gen-btn" onclick="generateNews(this)"><span>✨</span> Refresh News Feed</button>
+  <div id="newsContent"><div class="loading"><div class="spinner"></div><div class="loading-msg">Generating news feed…</div></div></div>
+</div>
+
+<div class="notif" id="notif"></div>
+
+<script>
+const API_URL = "https://api.anthropic.com/v1/messages";
+const MODEL = "claude-sonnet-4-20250514";
+
+let state = {
+  tab: 'rc',
+  practiceData: null,
+  mockData: null,
+  mockAnswers: {},
+  mockTimer: null,
+  mockTimeLeft: 2400,
+  mockQ: 0,
+  stats: { total:0, correct:0, rc:0, pj:0, ps:0, odd:0 }
+};
+
+// Load stats from localStorage
+try {
+  const saved = localStorage.getItem('varc_stats');
+  if (saved) state.stats = JSON.parse(saved);
+} catch(e){}
+
+function saveStats() {
+  try { localStorage.setItem('varc_stats', JSON.stringify(state.stats)); } catch(e){}
+}
+
+function updateStatDisplay() {
+  document.getElementById('totalDone').textContent = state.stats.total;
+  document.getElementById('rcDone').textContent = state.stats.rc;
+  document.getElementById('pjDone').textContent = state.stats.pj;
+  document.getElementById('psDone').textContent = state.stats.ps;
+  document.getElementById('oddDone').textContent = state.stats.odd;
+  if (state.stats.total > 0) {
+    document.getElementById('accuracy').textContent = Math.round(state.stats.correct/state.stats.total*100) + '%';
+  }
+}
+updateStatDisplay();
+
+async function callAPI(prompt, systemPrompt) {
+  const resp = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: MODEL,
+      max_tokens: 1000,
+      system: systemPrompt || "You are a CAT VARC expert. Return only valid JSON. No markdown, no backticks, no preamble.",
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  const data = await resp.json();
+  const text = data.content.map(b => b.text||'').join('');
+  return text.replace(/```json|```/g,'').trim();
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const tabs = document.querySelectorAll('.nav-tab');
+  const names = ['home','practice','mock','guide','news'];
+  tabs.forEach((t,i) => { if(names[i]===id) t.classList.add('active'); });
+  if (id === 'practice') generatePractice();
+  if (id === 'news' && document.getElementById('newsContent').innerHTML.includes('spinner')) generateNews(null);
+  if (id === 'home' && document.getElementById('homeArticles').innerHTML.includes('spinner')) generateHomeContent();
+}
+
+function showNotif(msg) {
+  const n = document.getElementById('notif');
+  n.innerHTML = msg;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 3000);
+}
+
+function highlightType(id) {
+  setTimeout(() => {
+    const el = document.getElementById('qt-'+id);
+    if (el) { el.style.border = '1px solid var(--accent)'; setTimeout(() => el.style.border = '1px solid var(--border)', 2000); }
+  }, 200);
+}
+
+// ── HOME CONTENT ──────────────────────────────────────────────────────────────
+async function generateHomeContent() {
+  try {
+    const raw = await callAPI(`Generate 4 article teasers for CAT VARC prep. Return JSON array of 4 objects:
+[{"title":"...","tag":"RC|PJ|PS|ODD|TONE|NEWS","excerpt":"2 sentences about the topic","readTime":"X min read","type":"article"}]
+Make topics diverse: one from economics/policy, one science/tech, one arts/culture, one social/philosophical. Each title should be engaging like a quality magazine. Keep excerpts to 1-2 crisp sentences.`);
+    const articles = JSON.parse(raw);
+    const tagMap = {RC:'tag-rc',PJ:'tag-pj',PS:'tag-ps',ODD:'tag-odd',TONE:'tag-tone',NEWS:'tag-news'};
+    let html = '';
+    articles.forEach((a,i) => {
+      const featured = i===0 ? 'featured' : '';
+      html += `<div class="article-card ${featured}" onclick="openArticle('${a.tag}','${encodeURIComponent(a.title)}')">
+        <div>
+          <span class="article-tag ${tagMap[a.tag]||'tag-rc'}">${a.tag}</span>
+          <div class="article-title">${a.title}</div>
+          <div class="article-excerpt">${a.excerpt}</div>
+          <div class="article-meta"><span>${a.readTime}</span><span class="read-btn">Practice questions →</span></div>
+        </div>
+      </div>`;
+    });
+    document.getElementById('homeArticles').innerHTML = html;
+  } catch(e) {
+    document.getElementById('homeArticles').innerHTML = '<p style="color:var(--muted);font-size:13px;grid-column:span 2">Could not load articles. Check your network.</p>';
+  }
+
+  // Home news
+  try {
+    const newsRaw = await callAPI(`Generate 5 current news headlines relevant to CAT VARC preparation (topics that appear in CAT RC passages: economics, environment, technology, society, arts). Return JSON array:
+[{"headline":"...","category":"Economics|Technology|Society|Environment|Arts","source":"The Hindu|Mint|IE|BBC|Economist","angle":"1 sentence on why relevant for CAT prep"}]`);
+    const newsItems = JSON.parse(newsRaw);
+    let html = '<div class="news-list">';
+    newsItems.slice(0,4).forEach((n,i) => {
+      html += `<div class="news-item" onclick="openNewsItem('${encodeURIComponent(n.headline)}','${encodeURIComponent(n.angle)}')">
+        <div class="news-num">0${i+1}</div>
+        <div class="news-content">
+          <div class="news-headline">${n.headline}</div>
+          <div class="news-sub"><span class="news-source">${n.source}</span> · ${n.category} · <span style="color:var(--muted)">${n.angle}</span></div>
+        </div>
+      </div>`;
+    });
+    html += '</div>';
+    document.getElementById('homeNews').innerHTML = html;
+  } catch(e) {
+    document.getElementById('homeNews').innerHTML = '<p style="color:var(--muted);font-size:13px">Could not load news.</p>';
+  }
+}
+
+async function openArticle(tag, encodedTitle) {
+  const title = decodeURIComponent(encodedTitle);
+  showPage('practice');
+  state.tab = tag === 'RC' || tag === 'TONE' ? 'rc' : tag === 'PJ' ? 'pj' : tag === 'PS' ? 'ps' : 'odd';
+  document.querySelectorAll('.pill-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.pill-tab')[['rc','pj','ps','odd'].indexOf(state.tab)].classList.add('active');
+  await generatePracticeWithTopic(title);
+}
+
+async function openNewsItem(encodedHeadline, encodedAngle) {
+  const headline = decodeURIComponent(encodedHeadline);
+  await openArticle('RC', encodedHeadline);
+}
+
+// ── PRACTICE ──────────────────────────────────────────────────────────────────
+function setPracticeTab(tab, btn) {
+  state.tab = tab;
+  document.querySelectorAll('.pill-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const labels = {rc:'Generate New RC Passage',pj:'Generate Para Jumble',ps:'Generate Para Summary',odd:'Generate Odd-One-Out'};
+  document.getElementById('genBtnText').textContent = labels[tab];
+  generatePractice();
+}
+
+async function generatePractice(topic) {
+  await generatePracticeWithTopic(topic || null);
+}
+
+async function generatePracticeWithTopic(topic) {
+  const btn = document.getElementById('genBtn');
+  btn.disabled = true;
+  document.getElementById('genBtnText').textContent = 'Generating…';
+  document.getElementById('practiceContent').innerHTML = `<div class="loading"><div class="spinner"></div><div class="loading-msgs"><p>Writing passage…</p><p style="font-size:11px;margin-top:4px;color:var(--muted)">Crafting questions and solutions</p></div></div>`;
+
+  try {
+    if (state.tab === 'rc') await genRC(topic);
+    else if (state.tab === 'pj') await genPJ(topic);
+    else if (state.tab === 'ps') await genPS(topic);
+    else await genOdd(topic);
+  } catch(e) {
+    document.getElementById('practiceContent').innerHTML = `<div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:2rem;color:var(--muted);text-align:center;"><p style="margin-bottom:1rem">Could not generate content. Please check your connection.</p><button class="btn-outline" onclick="generatePractice()">Try Again</button></div>`;
+  }
+
+  btn.disabled = false;
+  const labels = {rc:'Generate New RC Passage',pj:'Generate Para Jumble',ps:'Generate Para Summary',odd:'Generate Odd-One-Out'};
+  document.getElementById('genBtnText').textContent = labels[state.tab];
+}
+
+async function genRC(topic) {
+  const topicStr = topic ? `on the topic: ${topic}` : 'on a CAT-relevant topic (choose from: economics, philosophy of science, history of ideas, environmental policy, cognitive science, art criticism, urban development, or cultural theory)';
+  const raw = await callAPI(`Write a CAT VARC Reading Comprehension practice set ${topicStr}.
+
+Return ONLY this JSON (no markdown):
+{
+  "title": "passage title",
+  "tag": "one word topic like Economics",
+  "passage": "350-400 word passage in 3-4 paragraphs written in formal analytical prose. Use paragraph breaks with \\n\\n",
+  "questions": [
+    {
+      "type": "Main Idea",
+      "q": "question text",
+      "options": ["(A) ...", "(B) ...", "(C) ...", "(D) ..."],
+      "answer": "A",
+      "explanation": "why this is correct and why others are wrong"
+    },
+    {
+      "type": "Inference",
+      "q": "question text",
+      "options": ["(A) ...", "(B) ...", "(C) ...", "(D) ..."],
+      "answer": "B",
+      "explanation": "..."
+    },
+    {
+      "type": "Tone",
+      "q": "The author's tone in the passage is best described as...",
+      "options": ["(A) ...", "(B) ...", "(C) ...", "(D) ..."],
+      "answer": "C",
+      "explanation": "..."
+    },
+    {
+      "type": "Vocabulary",
+      "q": "As used in the passage, the word [pick a word] most nearly means...",
+      "options": ["(A) ...", "(B) ...", "(C) ...", "(D) ..."],
+      "answer": "D",
+      "explanation": "..."
+    }
+  ]
+}
+
+Make the passage genuinely interesting and complex. Make questions tricky with plausible wrong options. Each explanation should teach the student how to identify and solve that question type.`);
+
+  const data = JSON.parse(raw);
+  renderRC(data);
+}
+
+function renderRC(data) {
+  const paras = data.passage.split('\n\n').map(p => `<p>${p}</p>`).join('');
+  let html = `
+    <div class="passage-box">
+      <div class="passage-meta">
+        <span class="article-tag tag-rc">RC Passage</span>
+        <span class="article-tag tag-${data.tag?.toLowerCase()==='economics'?'ps':data.tag?.toLowerCase()==='science'?'rc':'odd'}" style="background:var(--bg3);color:var(--muted)">${data.tag||'General'}</span>
+      </div>
+      <div style="font-family:var(--serif);font-size:17px;font-weight:700;margin-bottom:1.2rem;line-height:1.3">${data.title}</div>
+      <div class="passage-text">${paras}</div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:1rem;letter-spacing:0.3px;text-transform:uppercase;font-weight:600">Questions</div>`;
+
+  data.questions.forEach((q,i) => {
+    const typeColors = {'Main Idea':'var(--blue)','Inference':'var(--green)','Tone':'#f0a050','Vocabulary':'var(--purple)'};
+    const color = typeColors[q.type] || 'var(--accent)';
+    html += `<div class="question-block" id="qblock-${i}">
+      <div class="q-num">Question ${i+1} <span class="q-type-badge" style="background:rgba(255,255,255,0.06);color:${color}">${q.type}</span></div>
+      <div class="q-text">${q.q}</div>
+      <div class="options" id="opts-${i}">
+        ${q.options.map((opt,j) => `<div class="option" id="opt-${i}-${j}" onclick="selectOption(${i},${j},this,'${q.answer}','rc')">
+          <div class="opt-letter">${['A','B','C','D'][j]}</div>
+          <div>${opt.substring(4)}</div>
+        </div>`).join('')}
+      </div>
+      <div class="submit-row">
+        <button class="btn-primary" id="sub-${i}" onclick="submitQ(${i},'${q.answer}','rc')" disabled>Check Answer</button>
+        <button class="btn-outline" onclick="toggleExp(${i})">See Explanation</button>
+      </div>
+      <div class="explanation" id="exp-${i}">
+        <div class="exp-label">Explanation — ${q.type}</div>
+        ${q.explanation}
+      </div>
+    </div>`;
+  });
+
+  document.getElementById('practiceContent').innerHTML = html;
+}
+
+async function genPJ(topic) {
+  const raw = await callAPI(`Create a CAT VARC Para Jumble exercise${topic?' about: '+topic:''}.
+
+Return ONLY this JSON:
+{
+  "sentences": {
+    "P": "sentence P text",
+    "Q": "sentence Q text",
+    "R": "sentence R text",
+    "S": "sentence S text",
+    "T": "sentence T text"
+  },
+  "correct_order": "PRQST",
+  "question": "The sentences P, Q, R, S, T when properly sequenced form a coherent paragraph. Which of the following is the correct sequence?",
+  "options": ["(A) PRQST", "(B) RQPST", "(C) QRPST", "(D) SPRTQ"],
+  "answer": "A",
+  "explanation": "Explain the logic: how P is the opener, which pairs are mandatory, and how to build the sequence step by step. Teach the technique.",
+  "opener_tip": "P is the opener because [reason]",
+  "mandatory_pairs": ["P→R because...", "Q→S because..."]
+}`);
+  const data = JSON.parse(raw);
+  renderPJ(data);
+}
+
+function renderPJ(data) {
+  let html = `<div class="passage-box">
+    <div class="passage-meta"><span class="article-tag tag-pj">Para Jumble</span></div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:1.2rem">Arrange sentences P, Q, R, S, T in the correct order to form a coherent paragraph.</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">`;
+  Object.entries(data.sentences).forEach(([k,v]) => {
+    html += `<div style="display:flex;gap:10px;background:var(--bg3);border-radius:8px;padding:10px 14px;font-size:14px;">
+      <span style="font-weight:700;color:var(--accent);min-width:16px">${k}</span>
+      <span style="color:#ddd8d0;font-family:var(--serif)">${v}</span>
+    </div>`;
+  });
+  html += `</div></div>
+  <div class="question-block" id="qblock-pj">
+    <div class="q-num">Para Jumble Question <span class="q-type-badge" style="background:rgba(125,211,168,0.1);color:var(--green)">Para Jumble</span></div>
+    <div class="q-text">${data.question}</div>
+    <div class="options" id="opts-pj">
+      ${data.options.map((opt,j) => `<div class="option" id="opt-pj-${j}" onclick="selectOption('pj',${j},this,'${data.answer}','pj')">
+        <div class="opt-letter">${['A','B','C','D'][j]}</div>
+        <div>${opt.substring(4)}</div>
+      </div>`).join('')}
+    </div>
+    <div class="submit-row">
+      <button class="btn-primary" id="sub-pj" onclick="submitQ('pj','${data.answer}','pj')" disabled>Check Answer</button>
+      <button class="btn-outline" onclick="toggleExp('pj')">See Explanation</button>
+    </div>
+    <div class="explanation" id="exp-pj">
+      <div class="exp-label">Technique Breakdown</div>
+      <div style="margin-bottom:0.5rem"><strong style="color:var(--accent)">Opener:</strong> ${data.opener_tip}</div>
+      <div style="margin-bottom:0.5rem"><strong style="color:var(--accent)">Mandatory pairs:</strong><br>${data.mandatory_pairs.join('<br>')}</div>
+      <div><strong style="color:var(--accent)">Full logic:</strong> ${data.explanation}</div>
+    </div>
+  </div>`;
+  document.getElementById('practiceContent').innerHTML = html;
+}
+
+async function genPS(topic) {
+  const raw = await callAPI(`Create a CAT VARC Para Summary exercise${topic?' about: '+topic:''}.
+
+Return ONLY this JSON:
+{
+  "paragraph": "A complex 5-6 sentence paragraph on an analytical topic. Must have a clear central argument with supporting details.",
+  "question": "Which of the following best summarises the paragraph above?",
+  "options": ["(A) correct summary", "(B) too narrow - picks one detail", "(C) too broad - goes beyond passage", "(D) introduces new idea not in paragraph"],
+  "answer": "A",
+  "explanation": "Explain why A is correct and specifically WHY each other option fails (too narrow, too broad, new idea, etc.)"
+}`);
+  const data = JSON.parse(raw);
+  let html = `<div class="passage-box">
+    <div class="passage-meta"><span class="article-tag tag-ps">Para Summary</span></div>
+    <div class="passage-text"><p>${data.paragraph}</p></div>
+  </div>
+  <div class="question-block" id="qblock-ps">
+    <div class="q-num">Summary Question <span class="q-type-badge" style="background:rgba(232,201,122,0.1);color:var(--accent)">Para Summary</span></div>
+    <div class="q-text">${data.question}</div>
+    <div class="options" id="opts-ps">
+      ${data.options.map((opt,j) => `<div class="option" id="opt-ps-${j}" onclick="selectOption('ps',${j},this,'${data.answer}','ps')">
+        <div class="opt-letter">${['A','B','C','D'][j]}</div><div>${opt.substring(4)}</div>
+      </div>`).join('')}
+    </div>
+    <div class="submit-row">
+      <button class="btn-primary" id="sub-ps" onclick="submitQ('ps','${data.answer}','ps')" disabled>Check Answer</button>
+      <button class="btn-outline" onclick="toggleExp('ps')">See Explanation</button>
+    </div>
+    <div class="explanation" id="exp-ps">
+      <div class="exp-label">Why Each Option Works or Fails</div>${data.explanation}
+    </div>
+  </div>`;
+  document.getElementById('practiceContent').innerHTML = html;
+}
+
+async function genOdd(topic) {
+  const raw = await callAPI(`Create a CAT VARC Odd Sentence Out exercise${topic?' about: '+topic:''}.
+
+Return ONLY this JSON:
+{
+  "question": "Four of the following five sentences form a coherent paragraph. Identify the one that does NOT fit.",
+  "sentences": ["1. sentence one", "2. sentence two", "3. sentence three", "4. sentence four", "5. sentence five (the odd one)"],
+  "answer": "5",
+  "explanation": "Why sentence 5 is the odd one out. What topic shift, pronoun issue, or logical break makes it not fit. How the other 4 form a coherent paragraph."
+}`);
+  const data = JSON.parse(raw);
+  let html = `<div class="passage-box">
+    <div class="passage-meta"><span class="article-tag tag-odd">Odd-One-Out</span></div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:1rem">Four sentences form a coherent paragraph. Find the one that does NOT belong.</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">`;
+  data.sentences.forEach((s,i) => {
+    html += `<div style="background:var(--bg3);border-radius:8px;padding:10px 14px;font-size:14px;font-family:var(--serif);color:#ddd8d0">${s}</div>`;
+  });
+  html += `</div></div>
+  <div class="question-block" id="qblock-odd">
+    <div class="q-num">Odd-One-Out <span class="q-type-badge" style="background:rgba(179,157,219,0.1);color:var(--purple)">Odd Sentence</span></div>
+    <div class="q-text">${data.question}</div>
+    <div class="options" id="opts-odd">
+      ${['1','2','3','4','5'].map((n,j) => `<div class="option" id="opt-odd-${j}" onclick="selectOption('odd',${j},this,'${data.answer}','odd')">
+        <div class="opt-letter">${n}</div><div>Sentence ${n}</div>
+      </div>`).join('')}
+    </div>
+    <div class="submit-row">
+      <button class="btn-primary" id="sub-odd" onclick="submitQ('odd','${data.answer}','odd')" disabled>Check Answer</button>
+      <button class="btn-outline" onclick="toggleExp('odd')">See Explanation</button>
+    </div>
+    <div class="explanation" id="exp-odd">
+      <div class="exp-label">Why Sentence ${data.answer} Doesn't Fit</div>${data.explanation}
+    </div>
+  </div>`;
+  document.getElementById('practiceContent').innerHTML = html;
+}
+
+// ── Q INTERACTION ─────────────────────────────────────────────────────────────
+let selectedOptions = {};
+
+function selectOption(qId, optIdx, el, answer, type) {
+  if (selectedOptions[qId] !== undefined && document.querySelector(`#opt-${qId}-0`)?.classList.contains('correct')) return;
+  selectedOptions[qId] = optIdx;
+  const letters = ['A','B','C','D','5'];
+  const allOpts = document.querySelectorAll(`[id^="opt-${qId}-"]`);
+  allOpts.forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  const btn = document.getElementById(`sub-${qId}`);
+  if (btn) btn.disabled = false;
+}
+
+function submitQ(qId, answer, type) {
+  const sel = selectedOptions[qId];
+  if (sel === undefined) return;
+  const letters = ['A','B','C','D','5'];
+  const allOpts = document.querySelectorAll(`[id^="opt-${qId}-"]`);
+  const isCorrect = letters[sel] === answer;
+  allOpts.forEach((o,i) => {
+    if (letters[i] === answer) o.classList.add('correct');
+    else if (i === sel) o.classList.add('wrong');
+    o.classList.remove('selected');
+  });
+  const btn = document.getElementById(`sub-${qId}`);
+  if (btn) { btn.disabled = true; btn.textContent = isCorrect ? '✓ Correct!' : '✗ Wrong'; btn.style.background = isCorrect ? 'var(--green)' : 'var(--red)'; }
+
+  if (isCorrect) {
+    state.stats.total++; state.stats.correct++;
+    state.stats[type]++;
+    showNotif('🎯 Correct! Well done.');
+  } else {
+    state.stats.total++;
+    state.stats[type]++;
+    showNotif('✗ Incorrect. Check the explanation.');
+    document.getElementById(`exp-${qId}`).classList.add('show');
+  }
+  saveStats(); updateStatDisplay();
+}
+
+function toggleExp(qId) {
+  const exp = document.getElementById(`exp-${qId}`);
+  exp.classList.toggle('show');
+}
+
+// ── NEWS ──────────────────────────────────────────────────────────────────────
+async function generateNews(btn) {
+  if (btn) btn.disabled = true;
+  document.getElementById('newsContent').innerHTML = `<div class="loading"><div class="spinner"></div><div class="loading-msg">Generating news feed…</div></div>`;
+  try {
+    const raw = await callAPI(`Generate 10 current news stories relevant to CAT VARC. Topics should cover: economics & finance, science & technology, environment & climate, society & culture, arts & literature, philosophy & ideas, geopolitics, education policy.
+
+Return JSON array of 10:
+[{
+  "headline": "Engaging headline",
+  "category": "category name",
+  "source": "publication name",
+  "summary": "2-3 sentence summary of the story",
+  "cat_angle": "1 sentence: why this topic matters for CAT RC passages",
+  "vocab_words": ["word1", "word2", "word3"]
+}]`);
+    const items = JSON.parse(raw);
+    const catColors = {Economics:'tag-ps',Technology:'tag-rc',Environment:'tag-pj',Society:'tag-odd',Arts:'tag-tone',Philosophy:'tag-odd',Geopolitics:'tag-news',Education:'tag-ps'};
+    let html = '<div class="news-list">';
+    items.forEach((item,i) => {
+      const tagClass = catColors[item.category] || 'tag-news';
+      html += `<div class="news-item" style="flex-direction:column;gap:0.8rem">
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <div class="news-num">0${i<9?i+1:'10'}</div>
+          <div class="news-content">
+            <div class="news-headline">${item.headline}</div>
+            <div class="news-sub"><span class="article-tag ${tagClass}" style="padding:2px 7px;font-size:10px">${item.category}</span> <span class="news-source">${item.source}</span></div>
+          </div>
+        </div>
+        <div style="padding-left:32px">
+          <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:0.5rem">${item.summary}</p>
+          <div style="background:var(--bg3);border-left:2px solid var(--accent);padding:6px 10px;border-radius:0 6px 6px 0;font-size:12px;color:var(--accent);margin-bottom:0.5rem">📚 CAT relevance: ${item.cat_angle}</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">${item.vocab_words.map(w=>`<span class="kw">${w}</span>`).join('')}</div>
+        </div>
+      </div>`;
+    });
+    html += '</div>';
+    document.getElementById('newsContent').innerHTML = html;
+  } catch(e) {
+    document.getElementById('newsContent').innerHTML = `<p style="color:var(--muted);padding:1rem">Could not load news. <button class="btn-outline" onclick="generateNews(null)" style="margin-left:8px">Retry</button></p>`;
+  }
+  if (btn) btn.disabled = false;
+}
+
+// ── MOCK TEST ─────────────────────────────────────────────────────────────────
+async function startMock() {
+  document.getElementById('mockStart').style.display = 'none';
+  document.getElementById('mockActive').style.display = 'block';
+  document.getElementById('mockContent').innerHTML = `<div class="loading"><div class="spinner"></div><div class="loading-msg">Generating 24-question mock test…</div></div>`;
+
+  // Build progress dots
+  let dots = '';
+  for (let i=0;i<24;i++) dots += `<div class="prog-dot" id="dot-${i}"></div>`;
+  document.getElementById('progDots').innerHTML = dots;
+
+  try {
+    const raw = await callAPI(`Generate a CAT VARC mock test with exactly 2 RC passages (4 questions each = 8 RC questions) + 4 Para Jumbles + 4 Para Summaries + 4 Odd-One-Outs + 4 Tone/Inference questions = total 24 questions.
+
+Return ONLY this JSON structure:
+{
+  "sections": [
+    {
+      "type": "rc",
+      "title": "Passage title",
+      "passage": "300 word passage",
+      "questions": [4 questions each with q, options:[4], answer:"A/B/C/D", type:"Main Idea/Inference/Tone/Vocabulary", explanation:"..."]
+    },
+    {
+      "type": "rc",
+      "title": "Second passage title",
+      "passage": "300 word passage",
+      "questions": [4 questions]
+    },
+    {
+      "type": "va",
+      "vaType": "Para Jumble",
+      "question": "question text",
+      "sentences": {"P":"...","Q":"...","R":"...","S":"...","T":"..."},
+      "options": ["(A)...","(B)...","(C)...","(D)..."],
+      "answer": "A",
+      "explanation": "..."
+    }
+  ]
+}
+Make it genuinely CAT-like in difficulty. VA = negative marking -1. RC = no negative marking.`);
+
+    state.mockData = JSON.parse(raw);
+    state.mockAnswers = {};
+    state.mockQ = 0;
+    renderMockQuestion(0);
+    startTimer();
+  } catch(e) {
+    document.getElementById('mockContent').innerHTML = `<div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:2rem;text-align:center;color:var(--muted)"><p>Could not generate mock test.</p><button class="btn-primary" onclick="startMock()" style="margin-top:1rem">Try Again</button></div>`;
+  }
+}
+
+function getAllMockQs() {
+  if (!state.mockData) return [];
+  const qs = [];
+  state.mockData.sections.forEach((sec,si) => {
+    if (sec.type === 'rc') {
+      sec.questions.forEach((q,qi) => qs.push({...q, secIdx:si, qIdx:qi, isRC:true, passage:sec.passage, title:sec.title}));
+    } else {
+      qs.push({...sec, secIdx:si, qIdx:0, isRC:false, isVA:true});
+    }
+  });
+  return qs;
+}
+
+function renderMockQuestion(idx) {
+  const qs = getAllMockQs();
+  if (!qs[idx]) return;
+  const q = qs[idx];
+  state.mockQ = idx;
+  document.getElementById('mockProgLabel').textContent = `Question ${idx+1} of ${qs.length}`;
+  document.querySelectorAll('.prog-dot').forEach((d,i) => {
+    d.className = 'prog-dot' + (i===idx?' active':'') + (state.mockAnswers[i]!==undefined?' done':'');
+  });
+
+  let html = '';
+  if (q.isRC) {
+    html += `<div class="passage-box" style="margin-bottom:1rem;">
+      <div class="passage-meta"><span class="article-tag tag-rc">RC</span><span style="font-size:12px;color:var(--muted)">${q.title}</span></div>
+      <div class="passage-text">${q.passage.split('\n\n').map(p=>`<p>${p}</p>`).join('')}</div>
+    </div>`;
+  } else if (q.vaType === 'Para Jumble' && q.sentences) {
+    html += `<div class="passage-box" style="margin-bottom:1rem;">
+      <div class="passage-meta"><span class="article-tag tag-pj">Para Jumble</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px;">`;
+    Object.entries(q.sentences).forEach(([k,v]) => {
+      html += `<div style="display:flex;gap:10px;background:var(--bg3);border-radius:8px;padding:10px 14px;font-size:14px;">
+        <span style="font-weight:700;color:var(--accent);min-width:16px">${k}</span>
+        <span style="color:#ddd8d0;font-family:var(--serif)">${v}</span>
+      </div>`;
+    });
+    html += `</div></div>`;
+  }
+
+  const qText = q.isRC ? q.q : q.question;
+  const opts = q.options;
+  const ans = q.answer;
+  const prevSel = state.mockAnswers[idx];
+
+  html += `<div class="question-block">
+    <div class="q-num">Q${idx+1} ${q.isRC ? `<span class="q-type-badge" style="background:rgba(126,184,247,0.1);color:var(--blue)">${q.type}</span>` : `<span class="q-type-badge" style="background:rgba(125,211,168,0.1);color:var(--green)">${q.vaType||'VA'}</span><span style="font-size:11px;color:var(--red);margin-left:8px">−1 if wrong</span>`}</div>
+    <div class="q-text">${qText}</div>
+    <div class="options">
+      ${opts.map((opt,j) => `<div class="option ${prevSel===j?'selected':''}" onclick="mockSelectOpt(${idx},${j},this,'${ans}')">
+        <div class="opt-letter">${['A','B','C','D'][j]}</div>
+        <div>${opt.substring(4)||opt}</div>
+      </div>`).join('')}
+    </div>
+    <div class="submit-row" style="justify-content:space-between">
+      <div style="display:flex;gap:8px">
+        ${idx>0?`<button class="btn-outline" onclick="renderMockQuestion(${idx-1})">← Prev</button>`:''}
+        ${idx<qs.length-1?`<button class="btn-primary" onclick="renderMockQuestion(${idx+1})">Next →</button>`:`<button class="btn-primary" onclick="submitMock()">Submit Test</button>`}
+      </div>
+      <div style="font-size:12px;color:var(--muted)">${Object.keys(state.mockAnswers).length} answered</div>
+    </div>
+  </div>`;
+  document.getElementById('mockContent').innerHTML = html;
+}
+
+function mockSelectOpt(qIdx, optIdx, el, answer) {
+  state.mockAnswers[qIdx] = optIdx;
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  document.querySelectorAll('.prog-dot').forEach((d,i) => {
+    if (i === qIdx) d.classList.add('done');
+  });
+}
+
+function startTimer() {
+  state.mockTimeLeft = 2400;
+  if (state.mockTimer) clearInterval(state.mockTimer);
+  state.mockTimer = setInterval(() => {
+    state.mockTimeLeft--;
+    const m = Math.floor(state.mockTimeLeft/60).toString().padStart(2,'0');
+    const s = (state.mockTimeLeft%60).toString().padStart(2,'0');
+    const el = document.getElementById('mockTimer');
+    if (el) { el.textContent = `${m}:${s}`; if (state.mockTimeLeft < 300) el.style.color = 'var(--red)'; }
+    if (state.mockTimeLeft <= 0) { clearInterval(state.mockTimer); submitMock(); }
+  }, 1000);
+}
+
+function submitMock() {
+  if (state.mockTimer) clearInterval(state.mockTimer);
+  const qs = getAllMockQs();
+  let correct=0, wrong=0, skipped=0;
+  qs.forEach((q,i) => {
+    const sel = state.mockAnswers[i];
+    if (sel === undefined) { skipped++; return; }
+    const letters = ['A','B','C','D'];
+    if (letters[sel] === q.answer) correct++;
+    else wrong++;
+  });
+  const score = correct*3 - wrong; // RC no negative, but simplified scoring
+  const pct = Math.round(score/(qs.length*3)*100);
+
+  document.getElementById('mockActive').style.display = 'none';
+  document.getElementById('mockResult').style.display = 'block';
+  document.getElementById('mockResult').innerHTML = `
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:2rem;text-align:center;margin-bottom:1.5rem">
+      <div style="font-family:var(--serif);font-size:14px;color:var(--muted);margin-bottom:0.5rem">Your Score</div>
+      <div style="font-family:var(--serif);font-size:56px;color:var(--accent);line-height:1">${score}</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:1.5rem">out of ${qs.length*3} (scaled)</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem">
+        <div style="background:var(--bg3);border-radius:8px;padding:1rem"><div style="font-size:22px;color:var(--green);font-family:var(--serif)">${correct}</div><div style="font-size:11px;color:var(--muted)">Correct</div></div>
+        <div style="background:var(--bg3);border-radius:8px;padding:1rem"><div style="font-size:22px;color:var(--red);font-family:var(--serif)">${wrong}</div><div style="font-size:11px;color:var(--muted)">Wrong</div></div>
+        <div style="background:var(--bg3);border-radius:8px;padding:1rem"><div style="font-size:22px;color:var(--muted);font-family:var(--serif)">${skipped}</div><div style="font-size:11px;color:var(--muted)">Skipped</div></div>
+      </div>
+      <div style="margin-bottom:1rem">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Percentile estimate</div>
+        <div class="score-bar"><div class="score-fill" style="width:${Math.min(pct,100)}%"></div></div>
+        <div style="font-size:22px;font-family:var(--serif);color:var(--blue);margin-top:6px">${correct>=20?'99+':correct>=17?'95–97':correct>=14?'90–93':correct>=11?'80–85':'<80'}th %ile</div>
+      </div>
+      <button class="btn-primary" onclick="restartMock()" style="margin-right:8px">New Mock</button>
+      <button class="btn-outline" onclick="showPage('practice')">Practice Weak Areas</button>
+    </div>`;
+
+  state.stats.total += qs.length;
+  state.stats.correct += correct;
+  state.stats.rc += qs.filter(q=>q.isRC).length;
+  saveStats(); updateStatDisplay();
+}
+
+function restartMock() {
+  document.getElementById('mockResult').style.display = 'none';
+  document.getElementById('mockStart').style.display = 'block';
+  state.mockData = null;
+  state.mockAnswers = {};
+}
+
+// Init
+generateHomeContent();
+</script>
+</body>
+</html>
